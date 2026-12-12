@@ -5,3 +5,4 @@ event/Project/DerivedData/*
 event/Project/DerivedData/methodAttributes.json
 event/Data/data.journal
 event/Project/Sources/dependencies.json
+.DS_Store
