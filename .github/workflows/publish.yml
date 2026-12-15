@@ -9,6 +9,7 @@ on:
       - '*/Project/Sources/*/*.4DForm'
       - '*/Project/Sources/*.4DCatalog'
       - '*/Project/Resources/**'
+      - '*/Resources/**'
   workflow_dispatch:
     inputs:
         use_self_hosted:
@@ -64,6 +65,14 @@ jobs:
           version: ${{ steps.tool.outputs.version }}
           build: ${{ steps.tool.outputs.build }}
           arch: ${{ steps.tool.outputs.arch }}
+
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: generate component icons
+        run: python scripts/generate_icons.py
 
       - name: build
         id: build
@@ -144,6 +153,14 @@ jobs:
           version: ${{ steps.tool.outputs.version }}
           build: ${{ steps.tool.outputs.build }}
           arch: ${{ steps.tool.outputs.arch }}
+
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: generate component icons
+        run: python scripts/generate_icons.py
 
       - name: build
         id: build

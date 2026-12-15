@@ -191,7 +191,7 @@ def generate(root, check=False, from_source=None):
     """Derive assets/logo.svg and copy logo.png/logo.svg into the component's Resources folder."""
     root = Path(root)
     source = root / "assets"
-    directory = root / "workers" / "Resources"
+    directory = root / "event" / "Resources"
     if from_source is not None:
         if check:
             raise ValueError("--from-source cannot be combined with --check")
